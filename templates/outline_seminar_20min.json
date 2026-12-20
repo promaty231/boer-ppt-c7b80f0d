@@ -1,0 +1,23 @@
+{
+  "template_name": "Research Seminar / Thesis Defense (15-20 min, 14 slides)",
+  "recommended_duration_minutes": 18,
+  "recommended_slide_count": 14,
+  "audience_profile": "Lab seminar, thesis committee, or deep technical audience",
+  "pacing_guidance": "~75-85 seconds per slide; includes deeper method derivations, secondary analysis/robustness, and explicit threat-to-validity slide.",
+  "slides": [
+    { "slide_index": 1, "role": "title", "time_budget_sec": 35, "goal": "Title, thesis statement, authors, affiliation, date." },
+    { "slide_index": 2, "role": "motivation", "time_budget_sec": 70, "goal": "Scientific context and why existing workflows fail." },
+    { "slide_index": 3, "role": "problem_gap", "time_budget_sec": 75, "goal": "Prior-work landscape (fairly attributed) & exact technical gap." },
+    { "slide_index": 4, "role": "method_overview", "time_budget_sec": 85, "goal": "System/method overview & design principles (schematic diagram)." },
+    { "slide_index": 5, "role": "method_detail", "time_budget_sec": 90, "goal": "Core module 1 / theoretical formulation (preserving symbols & assumptions)." },
+    { "slide_index": 6, "role": "method_detail", "time_budget_sec": 85, "goal": "Core module 2 / training or measurement protocol." },
+    { "slide_index": 7, "role": "setup", "time_budget_sec": 65, "goal": "Experimental protocol, datasets, baselines, hardware/environment, metrics & units." },
+    { "slide_index": 8, "role": "main_results", "time_budget_sec": 95, "goal": "Main benchmark comparison (exact numbers, units, error bars/significance)." },
+    { "slide_index": 9, "role": "main_results", "time_budget_sec": 85, "goal": "Secondary benchmark / generalization or efficiency trade-off." },
+    { "slide_index": 10, "role": "ablation", "time_budget_sec": 85, "goal": "Component ablation study isolating causal contribution." },
+    { "slide_index": 11, "role": "analysis", "time_budget_sec": 85, "goal": "Sensitivity, scaling, or qualitative case analysis (tagged qualitative_example if visual)." },
+    { "slide_index": 12, "role": "limitations", "time_budget_sec": 75, "goal": "Failure modes, threats to validity, and scope boundaries." },
+    { "slide_index": 13, "role": "conclusion", "time_budget_sec": 65, "goal": "Take-home contributions and concrete next research steps." },
+    { "slide_index": 14, "role": "backup", "time_budget_sec": 0, "goal": "Backup Q&A slide (extra hyperparameter table or proof details)." }
+  ]
+}

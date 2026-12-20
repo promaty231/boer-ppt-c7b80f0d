@@ -1,0 +1,19 @@
+{
+  "template_name": "Standard Conference Talk (10-12 min, 10 slides)",
+  "recommended_duration_minutes": 10,
+  "recommended_slide_count": 10,
+  "audience_profile": "Domain peers & conference reviewers",
+  "pacing_guidance": "~60 seconds per slide; strong problem-method-evidence arc; preserve experimental conditions in speaker notes.",
+  "slides": [
+    { "slide_index": 1, "role": "title", "time_budget_sec": 30, "goal": "Title, concise thesis subtitle, authors, affiliation, venue." },
+    { "slide_index": 2, "role": "motivation", "time_budget_sec": 55, "goal": "Real-world / scientific significance and concrete motivating scenario." },
+    { "slide_index": 3, "role": "problem_gap", "time_budget_sec": 60, "goal": "Specific bottleneck in prior approaches (clearly attributing prior work) and this paper's research question." },
+    { "slide_index": 4, "role": "method_overview", "time_budget_sec": 70, "goal": "End-to-end method architecture / core idea (attach paper overview schematic, tagged schematic_or_architecture)." },
+    { "slide_index": 5, "role": "method_detail", "time_budget_sec": 70, "goal": "Key algorithmic/experimental mechanism or objective formulation (preserve notation & assumptions)." },
+    { "slide_index": 6, "role": "setup", "time_budget_sec": 45, "goal": "Datasets/benchmarks, baselines, evaluation metrics & units, and key experimental conditions." },
+    { "slide_index": 7, "role": "main_results", "time_budget_sec": 80, "goal": "Primary quantitative results vs. baselines (native table or real experimental plot, exact units & attribution)." },
+    { "slide_index": 8, "role": "ablation", "time_budget_sec": 70, "goal": "Ablation / mechanism verification showing which component drives the gain." },
+    { "slide_index": 9, "role": "limitations", "time_budget_sec": 60, "goal": "Boundary conditions, failure cases, compute/data trade-offs, and honest limitations from the paper." },
+    { "slide_index": 10, "role": "conclusion", "time_budget_sec": 60, "goal": "Core contributions restated as verifiable claims + future directions + Q&A invitation." }
+  ]
+}

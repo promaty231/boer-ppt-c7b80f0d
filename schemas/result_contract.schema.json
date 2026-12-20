@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harbor Paper-to-PPT Result Contract Schema",
+  "description": "Output contract for /app/output/result.json combining Harbor runtime fields with page-level provenance and render verification.",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "summary",
+    "deliverables",
+    "narrative_spine",
+    "slide_evidence_map",
+    "render_and_version_record",
+    "sources",
+    "uncertainty",
+    "change_records"
+  ],
+  "properties": {
+    "case_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["completed", "partial", "failed"] },
+    "generated_at_utc": { "type": "string" },
+    "deck_title": { "type": "string" },
+    "audience": { "type": "string" },
+    "duration_minutes": { "type": ["number", "null"] },
+    "slide_count": { "type": "integer", "minimum": 0 },
+    "summary": { "type": "string" },
+    "deliverables": {
+      "type": "object",
+      "required": ["editable_pptx", "editable_pptx_exists", "evidence_map_json", "render_report_json"],
+      "properties": {
+        "editable_pptx": { "type": ["string", "null"] },
+        "editable_pptx_exists": { "type": "boolean" },
+        "rendered_pdf": { "type": ["string", "null"] },
+        "preview_pngs": { "type": "array", "items": { "type": "string" } },
+        "evidence_map_json": { "type": ["string", "null"] },
+        "evidence_map_md": { "type": ["string", "null"] },
+        "speaker_notes_md": { "type": ["string", "null"] },
+        "render_report_json": { "type": ["string", "null"] }
+      }
+    },
+    "narrative_spine": { "type": "array" },
+    "slide_evidence_map": { "type": "array" },
+    "render_and_version_record": { "type": "object" },
+    "sources": { "type": "array" },
+    "uncertainty": { "type": "array" },
+    "change_records": { "type": "array" }
+  }
+}

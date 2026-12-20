@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Academic Slide Plan Schema",
+  "description": "Structured intermediate plan between grounded paper extraction and editable PPTX generation.",
+  "type": "object",
+  "required": ["case_id", "deck_title", "slides"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "deck_title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "authors": { "type": "string" },
+    "affiliation": { "type": "string" },
+    "venue_or_date": { "type": "string" },
+    "audience": { "type": "string" },
+    "duration_minutes": { "type": "number" },
+    "language": { "type": "string", "enum": ["en", "zh", "bilingual"] },
+    "font_family": { "type": "string" },
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": { "type": "string" },
+          "detail": { "type": "string" },
+          "source_slide_index": { "type": "integer" }
+        },
+        "required": ["action", "detail"]
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_index", "role", "action_title", "evidence_mapping", "speaker_notes"],
+        "properties": {
+          "slide_index": { "type": "integer", "minimum": 1 },
+          "role": {
+            "type": "string",
+            "enum": [
+              "title", "motivation", "problem_gap", "method_overview", "method_detail",
+              "setup", "main_results", "ablation", "analysis", "limitations",
+              "conclusion", "backup"
+            ]
+          },
+          "operation": {
+            "type": "string",
+            "enum": ["create", "keep", "edit", "replace", "drop"],
+            "default": "create"
+          },
+          "source_slide_index": { "type": "integer", "minimum": 1 },
+          "kicker": { "type": "string" },
+          "action_title": {
+            "type": "string",
+            "description": "Concise 1-2 line assertion claim summarizing the slide's scientific takeaway."
+          },
+          "core_claim": { "type": "string" },
+          "layout_index": { "type": "integer" },
+          "layout_name": { "type": "string" },
+          "bullets": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": {
+                    "bold_prefix": { "type": "string" },
+                    "text": { "type": "string" },
+                    "subpoints": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              ]
+            }
+          },
+          "visual": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["none", "image", "table", "metric_cards", "pipeline_steps", "two_column_compare"]
+              },
+              "path": { "type": "string" },
+              "caption": { "type": "string" },
+              "source_ref": { "type": "string" },
+              "evidence_type": {
+                "type": "string",
+                "enum": [
+                  "experimental_data", "experimental_table", "schematic_or_architecture",
+                  "qualitative_example", "table_setup_or_metadata", "conceptual_diagram_from_text",
+                  "prior_work_comparison"
+                ]
+              },
+              "headers": { "type": "array", "items": { "type": "string" } },
+              "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+              "highlight_rows": { "type": "array", "items": { "type": "integer" } },
+              "unit_note": { "type": "string" },
+              "cards": { "type": "array" },
+              "steps": { "type": "array" }
+            }
+          },
+          "visual_secondary": { "type": "object" },
+          "provenance_footer": { "type": "string" },
+          "evidence_mapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_file", "evidence_type", "attribution"],
+              "properties": {
+                "source_file": { "type": "string" },
+                "page": { "type": ["integer", "string"] },
+                "section": { "type": "string" },
+                "figure_or_table_id": { "type": ["string", "null"] },
+                "evidence_type": { "type": "string" },
+                "attribution": { "type": "string", "enum": ["this_work", "prior_work", "shared_benchmark"] },
+                "verbatim_evidence": { "type": "string" }
+              }
+            }
+          },
+          "speaker_notes": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["transition", "emphasis_and_conditions", "time_budget_sec", "qa_backup"],
+                "properties": {
+                  "transition": { "type": "string" },
+                  "emphasis_and_conditions": { "type": "string" },
+                  "time_budget_sec": { "type": "integer", "minimum": 10 },
+                  "qa_backup": { "type": "string" }
+                }
+              }
+            ]
+          },
+          "uncertainty": { "type": "string" }
+        }
+      }
+    }
+  }
+}

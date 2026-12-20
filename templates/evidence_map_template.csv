@@ -1,0 +1,6 @@
+slide_index,role,action_title,core_claim,source_file,page,section,figure_or_table_id,evidence_type,attribution,verbatim_evidence,uncertainty
+1,title,"Paper Title","Presentation framing","paper.pdf",1,"Title/Abstract","","text_claim","this_work","",""
+2,problem_gap,"Assertion summarizing research gap","Prior methods fail under condition X","paper.pdf",2,"Sec. 1","Fig. 1","schematic_or_architecture","prior_work","Exact quote or metric from paper",""
+3,method_overview,"Assertion summarizing proposed method","Our method resolves X via mechanism Y","paper.pdf",3,"Sec. 3.1","Fig. 2","schematic_or_architecture","this_work","Exact architecture/mechanism description",""
+4,main_results,"Assertion summarizing headline quantitative gain","Achieves Z% (+delta pp) vs. baseline B","paper.pdf",6,"Sec. 4.2","Table 1","experimental_table","this_work","Exact numbers, units, and dataset condition",""
+5,limitations,"Assertion summarizing scope & limitations","Performance degrades under condition W","paper.pdf",8,"Sec. 5","Fig. 5","experimental_data","this_work","Exact limitation statement from paper",""

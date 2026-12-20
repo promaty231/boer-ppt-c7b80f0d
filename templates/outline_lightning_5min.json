@@ -1,0 +1,15 @@
+{
+  "template_name": "Lightning Academic Talk (5 min, 6 slides)",
+  "recommended_duration_minutes": 5,
+  "recommended_slide_count": 6,
+  "audience_profile": "Conference session / interdisciplinary quick pitch",
+  "pacing_guidance": "45-55 seconds per slide; zero background fluff; 1 core claim + 1 primary proof figure/table per content slide.",
+  "slides": [
+    { "slide_index": 1, "role": "title", "time_budget_sec": 25, "goal": "Paper title, core takeaway subtitle, authors, venue/date." },
+    { "slide_index": 2, "role": "problem_gap", "time_budget_sec": 55, "goal": "Why the problem matters + concrete failure/gap of prior work (grounded in Intro/Sec. 1)." },
+    { "slide_index": 3, "role": "method_overview", "time_budget_sec": 65, "goal": "Core mechanism/method insight with schematic diagram (tagged schematic_or_architecture)." },
+    { "slide_index": 4, "role": "main_results", "time_budget_sec": 75, "goal": "Headline quantitative proof (primary experimental figure or compact comparison table with units & baselines)." },
+    { "slide_index": 5, "role": "ablation", "time_budget_sec": 45, "goal": "Why the method works (ablation/key condition) + honest primary limitation." },
+    { "slide_index": 6, "role": "conclusion", "time_budget_sec": 35, "goal": "3 crisp takeaways + scope boundary + Q&A readiness." }
+  ]
+}
